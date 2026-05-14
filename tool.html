@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snore Risk Analyzer — Sawmill</title>
+  <meta name="description" content="A free 60-second snore-risk screener combining the validated STOP-BANG questionnaire with partner observations. Get a clear next step." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://us.i.posthog.com/static/array.js"></script>
+  <script>
+    !function(){if(window.posthog)return;window.posthog={};window.posthog._i=[];window.posthog.init=function(t,e,o){function n(t,e){var o=e.toLowerCase();window.posthog[e]=function(){window.posthog._i.push([o].concat(Array.prototype.slice.call(arguments,0)))}}var p=window.posthog;p.people=p.people||[],p.toString=function(t){var e="posthog";return"posthog"!==o&&(e+="."+o),t||(e+=" (stub)"),e},p.people.toString=function(){return p.toString(1)+".people (stub)"};for(var s="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getActiveMatchingSurveys getSurveys".split(" "),u=0;u<s.length;u++)n(p,s[u]);window.posthog._i.push([t,e,o])};
+    posthog.init('phc_QLq1IyOJF3FIKXvF462tepbZqLj4hHUl5j3OkXE1ReT', {api_host:'https://us.i.posthog.com'});
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <img class="brand-logo" src="logo.png" alt="" onerror="this.style.display='none'" />
+    <span class="brand-word">Sawmill</span>
+  </a>
+  <nav class="topnav">
+    <a href="/">Home</a>
+    <a href="#about">About</a>
+    <a href="journal.html">Bedside Journal</a>
+  </nav>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <div class="eyebrow">STOP-BANG + Partner Observations</div>
+    <h1>Score your snoring. Spot the danger.</h1>
+    <p class="lede">A free 60-second screener that combines the validated STOP-BANG sleep apnea questionnaire with what your partner actually hears at 3am. You'll get a clear risk score and a recommended next step — not another graph.</p>
+    <div class="hero-meta">
+      <span class="chip">⏱ ~60 seconds</span>
+      <span class="chip">🔒 No account</span>
+      <span class="chip">📋 Doctor-ready summary</span>
+    </div>
+  </section>
+
+  <section class="card disclaimer" id="disclaimer">
+    <strong>Not medical advice.</strong> Sawmill is an educational screener based on validated questionnaires. It is not a diagnosis, not a substitute for a sleep study, and not a substitute for your physician. If you or your partner suspect sleep apnea — especially with witnessed pauses in breathing — please consult a sleep specialist.
+  </section>
+
+  <form id="quiz" class="quiz">
+
+    <!-- STOP-BANG -->
+    <section class="card section">
+      <header class="section-head">
+        <span class="section-num">01</span>
+        <div>
+          <h2>STOP-BANG</h2>
+          <p class="muted">8 yes/no questions validated by the American Academy of Sleep Medicine.</p>
+        </div>
+      </header>
+
+      <div class="qrow" data-key="snoring">
+        <p class="qtitle"><strong>S</strong>noring — Do you snore loudly enough to be heard through a closed door, or loud enough that your bed-partner elbows you?</p>
+        <div class="ybtn"><label><input type="radio" name="snoring" value="1" required> Yes</label><label><input type="radio" name="snoring" value="0"> No</label></div>
+      </div>
+
+      <div class="qrow" data-key="tired">
+        <p class="qtitle"><strong>T</strong>ired — Do you often feel tired, fatigued, or sleepy during the day (even after a full night)?</p>
+        <div class="ybtn"><label><input type="radio" name="tired" value="1" required> Yes</label><label><input type="radio" name="tired" value="0"> No</label></div>
+      </div>
+
+      <div class="qrow" data-key="observed">
+        <p class="qtitle"><strong>O</strong>bserved — Has anyone observed you stop breathing, gasp, or choke during sleep?</p>
+        <div class="ybtn"><label><input type="radio" name="observed" value="1" required> Yes</label><label><input type="radio" name="observed" value="0"> No</label></div>
+      </div>
+
+      <div class="qrow" data-key="pressure">
+        <p class="qtitle"><strong>P</strong>ressure — Do you have (or are you being treated for) high blood pressure?</p>
+        <div class="ybtn"><label><input type="radio" name="pressure" value="1" required> Yes</label><label><input type="radio" name="pressure" value="0"> No</label></div>
+      </div>
+
+      <div class="qrow" data-key="bmi">
+        <p class="qtitle"><strong>B</strong>MI — Is your BMI greater than 35? (Rough check: more than ~210 lb at 5'6", or 240 lb at 5'10".)</p>
+        <div class="ybtn"><label><input type="radio" name="bmi" value="1" required> Yes</label><label><input type="radio" name="bmi" value="0"> No</label></div>
+      </div>
+
+      <div class="qrow" data-key="age">
+        <p class="qtitle"><strong>A</strong>ge — Are you older than 50?</p>
+        <div class="ybtn"><label><input type="radio" name="age" value="1" required> Yes</label><label><input type="radio" name="age" value="0"> No</label></div>
+      </div>
+
+      <div class="qrow" data-key="neck">
+        <p class="qtitle"><strong>N</strong>eck — Is your neck circumference greater than 16 inches (women) or 17 inches (men)?</p>
+        <div class="ybtn"><label><input type="radio" name="neck" value="1" required> Yes</label><label><input type="radio" name="neck" value="0"> No</label></div>
+      </div>
+
+      <div class="qrow" data-key="gender">
+        <p class="qtitle"><strong>G</strong>ender — Are you male?</p>
+        <div class="ybtn"><label><input type="radio" name="gender" value="1" required> Yes</label><label><input type="radio" name="gender" value="0"> No</label></div>
+      </div>
+    </section>
+
+    <!-- Epworth (short form) -->
+    <section class="card section">
+      <header class="section-head">
+        <span class="section-num">02</span>
+        <div>
+          <h2>Daytime Sleepiness</h2>
+          <p class="muted">How likely are you to doze off in these situations? (0 = never, 3 = high chance)</p>
+        </div>
+      </header>
+
+      <div class="qrow" data-key="ep_reading">
+        <p class="qtitle">Sitting and reading</p>
+        <div class="scale">
+          <label><input type="radio" name="ep_reading" value="0" required> 0</label>
+          <label><input type="radio" name="ep_reading" value="1"> 1</label>
+          <label><input type="radio" name="ep_reading" value="2"> 2</label>
+          <label><input type="radio" name="ep_reading" value="3"> 3</label>
+        </div>
+      </div>
+
+      <div class="qrow" data-key="ep_tv">
+        <p class="qtitle">Watching TV</p>
+        <div class="scale">
+          <label><input type="radio" name="ep_tv" value="0" required> 0</label>
+          <label><input type="radio" name="ep_tv" value="1"> 1</label>
+          <label><input type="radio" name="ep_tv" value="2"> 2</label>
+          <label><input type="radio" name="ep_tv" value="3"> 3</label>
+        </div>
+      </div>
+
+      <div class="qrow" data-key="ep_public">
+        <p class="qtitle">Sitting inactive in a public place (theater, meeting)</p>
+        <div class="scale">
+          <label><input type="radio" name="ep_public" value="0" required> 0</label>
+          <label><input type="radio" name="ep_public" value="1"> 1</label>
+          <label><input type="radio" name="ep_public" value="2"> 2</label>
+          <label><input type="radio" name="ep_public" value="3"> 3</label>
+        </div>
+      </div>
+
+      <div class="qrow" data-key="ep_car">
+        <p class="qtitle">As a passenger in a car for an hour</p>
+        <div class="scale">
+          <label><input type="radio" name="ep_car" value="0" required> 0</label>
+          <label><input type="radio" name="ep_car" value="1"> 1</label>
+          <label><input type="radio" name="ep_car" value="2"> 2</label>
+          <label><input type="radio" name="ep_car" value="3"> 3</label>
+        </div>
+      </div>
+
+      <div class="qrow" data-key="ep_driving">
+        <p class="qtitle">In a car, stopped in traffic for a few minutes</p>
+        <div class="scale">
+          <label><input type="radio" name="ep_driving" value="0" required> 0</label>
+          <label><input type="radio" name="ep_driving" value="1"> 1</label>
+          <label><input type="radio" name="ep_driving" value="2"> 2</label>
+          <label><input type="radio" name="ep_driving" value="3"> 3</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner observations -->
+    <section class="card section">
+      <header class="section-head">
+        <span class="section-num">03</span>
+        <div>
+          <h2>Partner observations</h2>
+          <p class="muted">In your own words — what does your partner say? (Optional, but it sharpens the analysis.)</p>
+        </div>
+      </header>
+
+      <textarea name="partner_text" rows="4" maxlength="800" placeholder="Example: He snores so loud I can hear him from the other room. About once a night I time a pause where he just stops breathing — maybe 8-10 seconds. Then he gasps and starts again. I'm sleeping in the guest room twice a week now."></textarea>
+      <p class="char-count"><span id="charCount">0</span> / 800</p>
+    </section>
+
+    <!-- Submit -->
+    <section class="card section submit-card">
+      <div class="submit-row">
+        <button type="submit" id="submitBtn" class="cta-primary">
+          <span class="cta-label">Score my snoring</span>
+          <span class="cta-arrow">→</span>
+        </button>
+        <p class="muted submit-note">We don't store your answers unless you save the result with an email.</p>
+      </div>
+    </section>
+
+  </form>
+
+  <!-- Result panel (hidden until submit) -->
+  <section id="result" class="result hidden" aria-live="polite">
+    <div class="result-grid">
+      <div class="score-card">
+        <div class="score-label">Snore Risk Score</div>
+        <div class="score-number" id="scoreNum">—</div>
+        <div class="score-bar"><div class="score-fill" id="scoreFill"></div></div>
+        <div class="score-level" id="scoreLevel">—</div>
+      </div>
+
+      <div class="component-card">
+        <div class="component">
+          <div class="component-label">STOP-BANG</div>
+          <div class="component-value"><span id="sbScore">—</span><span class="component-max">/8</span></div>
+          <div class="component-note" id="sbNote">—</div>
+        </div>
+        <div class="component">
+          <div class="component-label">Epworth (5 of 8 items)</div>
+          <div class="component-value"><span id="epScore">—</span><span class="component-max">/15</span></div>
+          <div class="component-note" id="epNote">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card result-explain">
+      <h3>What this means</h3>
+      <div id="explainText" class="explain-text">—</div>
+    </div>
+
+    <div class="card result-action">
+      <h3>Recommended next step</h3>
+      <div id="actionText" class="action-text">—</div>
+      <div class="action-buttons">
+        <a href="journal.html" class="cta-secondary">📋 Get the printable journal</a>
+        <button type="button" class="cta-secondary" id="copyBtn">📄 Copy doctor-ready summary</button>
+      </div>
+    </div>
+
+    <div class="card save-card">
+      <h3>Save for later</h3>
+      <p class="muted">Email yourself the result and the printable journal. We'll send a check-in in 7 days. No spam.</p>
+      <form id="saveForm" class="save-form">
+        <input type="email" name="email" placeholder="you@example.com" required />
+        <button type="submit" class="cta-primary">Email me my result</button>
+      </form>
+      <p id="saveMsg" class="save-msg"></p>
+    </div>
+
+    <button type="button" id="restartBtn" class="restart">↺ Start over</button>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About this screener</h2>
+    <p>Sawmill combines two validated, peer-reviewed screeners: the <strong>STOP-BANG</strong> questionnaire (American Academy of Sleep Medicine) and a 5-item subset of the <strong>Epworth Sleepiness Scale</strong>. The risk score is computed by rule, not by AI guesswork — only the explanation text is generated. We never store your responses unless you opt in by saving them with your email.</p>
+    <p class="muted">Sources: AASM STOP-BANG questionnaire; Johns MW, <em>Sleep</em> 1991 (Epworth scale).</p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Sawmill is part of the <a href="https://majorsolutions.studio">Major Solutions Studio</a> incubator — one new tool every day.</p>
+  <p class="muted">© 2026 · Not medical advice · <a href="/#privacy">Privacy</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

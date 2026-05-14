@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bedside Snore Journal — Sawmill</title>
+  <meta name="description" content="A free printable 7-day bedside snore journal. Partners fill in 6 quick checkboxes at lights-out and morning. Hit Print." />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Journal-specific overrides */
+    body.journal-body { background: #fff; }
+    .journal-page { max-width: 820px; margin: 0 auto; padding: 36px 24px; }
+    .journal-head {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .journal-head h1 {
+      font-size: 36px;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+    .journal-head p { margin: 0; color: var(--ink-soft); font-family: 'Georgia', serif; font-style: italic; }
+    .print-cta {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .print-cta button {
+      background: var(--accent);
+      color: var(--ink);
+      border: none;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      cursor: pointer;
+      font-family: -apple-system, sans-serif;
+      font-size: 15px;
+    }
+    .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 640px) { .card-grid { grid-template-columns: 1fr; } }
+    .day-card {
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fff;
+      page-break-inside: avoid;
+    }
+    .day-card h3 {
+      font-family: 'Playfair Display', serif;
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--primary-deep);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    .day-card .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 13px;
+      font-family: -apple-system, sans-serif;
+      align-items: center;
+    }
+    .day-card .row .label { color: var(--ink-soft); }
+    .day-card .row .box {
+      width: 70px;
+      height: 22px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .day-card .scale-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 6px 0;
+      font-size: 12px;
+      font-family: -apple-system, sans-serif;
+    }
+    .day-card .scale-row .scale-box {
+      width: 22px; height: 22px;
+      border: 1.5px solid var(--ink);
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .legend {
+      margin-top: 30px;
+      padding: 16px;
+      border: 1px dashed var(--ink);
+      border-radius: 8px;
+      font-size: 13px;
+      font-family: -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--paper-light);
+    }
+    .legend strong { color: var(--ink); }
+    @media print {
+      body { background: white; }
+      .topbar, .footer, .print-cta { display: none; }
+      .day-card { box-shadow: none; }
+      .journal-page { padding: 0; }
+    }
+  </style>
+</head>
+<body class="journal-body">
+
+<header class="topbar">
+  <a class="brand" href="/"><img class="brand-logo" src="logo.png" alt="" onerror="this.style.display='none'" /><span class="brand-word">Sawmill</span></a>
+  <nav class="topnav">
+    <a href="/">Home</a>
+    <a href="tool.html">Free Analyzer</a>
+  </nav>
+</header>
+
+<main class="journal-page">
+  <div class="print-cta">
+    <button onclick="window.print()">🖨 Print this 7-day journal</button>
+  </div>
+
+  <div class="journal-head">
+    <h1>Sawmill — 7-Day Bedside Snore Journal</h1>
+    <p>Partner fills in 30 seconds at lights-out. Patient fills in 10 seconds at coffee. Bring to your doctor.</p>
+  </div>
+
+  <div class="card-grid">
+    <!-- 7 day cards -->
+    <div class="day-card">
+      <h3>Monday — Date: ______</h3>
+      <div class="row"><span class="label">Lights-out time</span><span class="box"></span></div>
+      <div class="row"><span class="label">Snoring started at</span><span class="box"></span></div>
+      <div class="scale-row">
+        <span class="label">Snore volume (1=soft, 5=furniture rattling)</span>
+        <span class="scale-box">1</span><span class="scale-box">2</span><span class="scale-box">3</span><span class="scale-box">4</span><span class="scale-box">5</span>
+      </div>
+      <div class="row"><span class="label">Witnessed pauses in breathing?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Gasping or choking sounds?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Partner moved to other room?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Morning headache (patient)?</span><span class="box">y/n</span></div>
+    </div>
+
+    <div class="day-card">
+      <h3>Tuesday — Date: ______</h3>
+      <div class="row"><span class="label">Lights-out time</span><span class="box"></span></div>
+      <div class="row"><span class="label">Snoring started at</span><span class="box"></span></div>
+      <div class="scale-row">
+        <span class="label">Snore volume (1=soft, 5=furniture rattling)</span>
+        <span class="scale-box">1</span><span class="scale-box">2</span><span class="scale-box">3</span><span class="scale-box">4</span><span class="scale-box">5</span>
+      </div>
+      <div class="row"><span class="label">Witnessed pauses in breathing?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Gasping or choking sounds?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Partner moved to other room?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Morning headache (patient)?</span><span class="box">y/n</span></div>
+    </div>
+
+    <div class="day-card">
+      <h3>Wednesday — Date: ______</h3>
+      <div class="row"><span class="label">Lights-out time</span><span class="box"></span></div>
+      <div class="row"><span class="label">Snoring started at</span><span class="box"></span></div>
+      <div class="scale-row">
+        <span class="label">Snore volume (1=soft, 5=furniture rattling)</span>
+        <span class="scale-box">1</span><span class="scale-box">2</span><span class="scale-box">3</span><span class="scale-box">4</span><span class="scale-box">5</span>
+      </div>
+      <div class="row"><span class="label">Witnessed pauses in breathing?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Gasping or choking sounds?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Partner moved to other room?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Morning headache (patient)?</span><span class="box">y/n</span></div>
+    </div>
+
+    <div class="day-card">
+      <h3>Thursday — Date: ______</h3>
+      <div class="row"><span class="label">Lights-out time</span><span class="box"></span></div>
+      <div class="row"><span class="label">Snoring started at</span><span class="box"></span></div>
+      <div class="scale-row">
+        <span class="label">Snore volume (1=soft, 5=furniture rattling)</span>
+        <span class="scale-box">1</span><span class="scale-box">2</span><span class="scale-box">3</span><span class="scale-box">4</span><span class="scale-box">5</span>
+      </div>
+      <div class="row"><span class="label">Witnessed pauses in breathing?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Gasping or choking sounds?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Partner moved to other room?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Morning headache (patient)?</span><span class="box">y/n</span></div>
+    </div>
+
+    <div class="day-card">
+      <h3>Friday — Date: ______</h3>
+      <div class="row"><span class="label">Lights-out time</span><span class="box"></span></div>
+      <div class="row"><span class="label">Snoring started at</span><span class="box"></span></div>
+      <div class="scale-row">
+        <span class="label">Snore volume (1=soft, 5=furniture rattling)</span>
+        <span class="scale-box">1</span><span class="scale-box">2</span><span class="scale-box">3</span><span class="scale-box">4</span><span class="scale-box">5</span>
+      </div>
+      <div class="row"><span class="label">Witnessed pauses in breathing?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Gasping or choking sounds?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Partner moved to other room?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Morning headache (patient)?</span><span class="box">y/n</span></div>
+    </div>
+
+    <div class="day-card">
+      <h3>Saturday — Date: ______</h3>
+      <div class="row"><span class="label">Lights-out time</span><span class="box"></span></div>
+      <div class="row"><span class="label">Snoring started at</span><span class="box"></span></div>
+      <div class="scale-row">
+        <span class="label">Snore volume (1=soft, 5=furniture rattling)</span>
+        <span class="scale-box">1</span><span class="scale-box">2</span><span class="scale-box">3</span><span class="scale-box">4</span><span class="scale-box">5</span>
+      </div>
+      <div class="row"><span class="label">Witnessed pauses in breathing?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Gasping or choking sounds?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Partner moved to other room?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Morning headache (patient)?</span><span class="box">y/n</span></div>
+    </div>
+
+    <div class="day-card">
+      <h3>Sunday — Date: ______</h3>
+      <div class="row"><span class="label">Lights-out time</span><span class="box"></span></div>
+      <div class="row"><span class="label">Snoring started at</span><span class="box"></span></div>
+      <div class="scale-row">
+        <span class="label">Snore volume (1=soft, 5=furniture rattling)</span>
+        <span class="scale-box">1</span><span class="scale-box">2</span><span class="scale-box">3</span><span class="scale-box">4</span><span class="scale-box">5</span>
+      </div>
+      <div class="row"><span class="label">Witnessed pauses in breathing?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Gasping or choking sounds?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Partner moved to other room?</span><span class="box">y/n</span></div>
+      <div class="row"><span class="label">Morning headache (patient)?</span><span class="box">y/n</span></div>
+    </div>
+
+    <div class="day-card">
+      <h3>Weekly Summary</h3>
+      <div class="row"><span class="label">Total nights w/ witnessed pauses</span><span class="box">__/7</span></div>
+      <div class="row"><span class="label">Average snore volume</span><span class="box">__/5</span></div>
+      <div class="row"><span class="label">Nights partner moved rooms</span><span class="box">__/7</span></div>
+      <div class="row"><span class="label">Mornings w/ headache</span><span class="box">__/7</span></div>
+      <div class="row"><span class="label">Take to doctor on (date)</span><span class="box"></span></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>How to use this journal:</strong> Keep it on the partner's nightstand for one full week. At lights-out the partner notes the time and (in the morning) the snore volume, witnessed pauses, and any gasping. At breakfast the patient notes morning headache. After 7 days, bring this page plus the Sawmill analyzer summary to your physician. <strong>Sawmill is a screener — not a diagnosis.</strong> If you witness extended breathing pauses, please contact your doctor sooner.
+  </div>
+</main>
+
+<footer class="footer">
+  <p>© 2026 Sawmill · part of <a href="https://majorsolutions.studio">Major Solutions Studio</a> · Not medical advice</p>
+</footer>
+
+</body>
+</html>
